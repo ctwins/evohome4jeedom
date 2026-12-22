@@ -1,4 +1,14 @@
-# Changelog - Evohome (& Round T87RF & Lyric T6/T6R) for Jeedom V3.3 to V4.4.x
+# Changelog - Evohome (& Round T87RF & Lyric T6/T6R) for Jeedom V3.3 to V4.6.x
+
+## [version 0.6.3] - 2026-12-22 - PHP to Python fix
+
+#### Fixes
+
+1. Sending data from PHP to Python cause trouble under uncertain circumstances (thanks **bludomo**)<br/>
+Not sure for the cause, but soluce given by **bludomo** fix the problem. [See here](https://community.jeedom.com/t/le-plugin-evohome-ne-permet-plus-denvoyer-des-commandes-de-consigne/152048)<br/>
+My conf (no trouble) : Jeedom 4.6.2 ; Debian **12.11** ; PHP ** 8.2.29** ; Python 3.11.2<br/>
+**bludomo** conf : Jeedom 4.6.2 ; Debian **12.15** ; PHP **8.2.35** Python 3.11.2
+
 
 ## [version 0.6.2] - 2025-02-16 - Debian 12  'bookworm' / PHP 8 and 0.6.1 fix
 

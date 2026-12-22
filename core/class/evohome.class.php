@@ -178,7 +178,6 @@ class evohome extends honeywell {
 		$cmd .= ' ' . (honeyutils::isDebug() ? '1' : '0');
 		// -- inject parameters if any (auto insert locationId before)
 		if ( $parameters !== null ) {
-			//$cmd .= ' ' . $this->getLocationId() . ' ' . $parameters;
 			// 0.4.0 : $parameters contains locId in first position
 			$cmd .= ' ' . $parameters;
 		}
@@ -611,14 +610,14 @@ class evohome extends honeywell {
 
 	function iRestoreSchedule($execUnitId,$locId,$data,$taskName) {
 		honeyutils::logDebug("iRestoreSchedule...");
+		$cmdParam = escapeshellarg(json_encode($data));
 		// ...appel python...
 		$aRet = self::runPython("RestaureZonesE2b.py", "RestaureZonesE2b_$execUnitId",
 								// zoneId=locId to retrieve the Console associated to this location :
 								array("task"=>$taskName,
 									  "zoneId"=>$locId,
 									  "taskIsRunning"=>true),
-								$locId . " " . str_replace('"', '\"', json_encode($data)));
-			//'"' . $fileInfos['fullPath'] . '"'
+								$locId . " " .$cmdParam);
 		$aRet["system"] = self::SYSTEM_EVOHOME;
 		return $aRet;
 	}
@@ -632,7 +631,7 @@ class evohome extends honeywell {
 	}
 
 	function iSetConsigne($execUnitId,$locId,$zoneId,$data,$consigne,$taskName) {
-		$cmdParam = str_replace('"', '\"', json_encode($data));
+		$cmdParam = escapeshellarg(json_encode($data));
 		if ( honeyutils::isDebug() ) honeyutils::logDebug("iSetConsigne with $cmdParam");
 		// ...appel python...
 		return self::runPython("SetTempE2.py", "SetTempE2_$execUnitId",
